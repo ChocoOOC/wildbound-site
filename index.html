@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-version="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildbound</title>
+<meta name="claude:search" content="Promo website for Wildbound, a coastal monster-girl adventure story with two versions, Dawn and Deep. Visitors switch versions, meet the three starter partners, browse a field guide of 49 Wildkin with filters and detail cards, and read about the cast and the two Sovereigns. Bright anime key art in a game-launch site style.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--a:#f08a12;--a2:#ffd36b;--sky:#fff3dc;--ink:#2b1608;--soft:#7a5a3c;--card:#fff;--line:#f1dfc3;--deep:#3b1406}
+html[data-version=deep]{--a:#0fa3c4;--a2:#9ff1ff;--sky:#e6fbfd;--ink:#06203a;--soft:#3d6378;--card:#fff;--line:#c9eef4;--deep:#062a52}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;transition:background .5s}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+nav .mark{height:34px;width:auto}
+nav .links{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap;padding:8px 0}
+nav .links a:hover{color:var(--a)}
+.vs{display:flex;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.vs button{border:0;background:none;border-radius:99px;padding:7px 14px;font-weight:800;color:var(--soft);min-height:38px}
+.vs button[aria-pressed=true]{background:var(--a);color:#fff}
+@media(max-width:760px){nav .links{display:none}nav .vs{margin-left:auto}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" aria-label="Wildbound home"><img class="mark" id="navlogo" src="img/logo_dawn.webp" alt="Wildbound"></a>
+    <div class="links"><a href="#story">Story</a><a href="#starters">Starters</a><a href="#guide">Field guide</a><a href="#cast">Cast</a><a href="#sovereigns">Sovereigns</a></div>
+    <div class="vs" role="group" aria-label="Version"><button data-v="dawn" aria-pressed="true">Dawn</button><button data-v="deep" aria-pressed="false">Deep</button></div>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(92vh,900px);display:grid;align-items:center;background:radial-gradient(120% 90% at 75% 30%,#fff 0%,var(--a2) 38%,var(--a) 100%);transition:background .6s}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--sky))}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;width:100%}
+.hero .copy{padding:40px 0 80px}
+.hero .logo{width:min(560px,100%);filter:drop-shadow(0 10px 20px rgba(0,0,0,.18))}
+.hero .ver{display:inline-block;margin:10px 0 18px;padding:6px 22px;border-radius:99px;background:var(--deep);color:#fff;font-family:"Lilita One";font-size:26px;letter-spacing:.06em}
+.hero p{font-size:19px;max-width:30em;color:var(--deep);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:14px;font-weight:800;text-decoration:none}
+.cta .p{background:var(--deep);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cta .s{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+.art{position:relative;align-self:end;justify-self:center;height:min(88vh,860px);aspect-ratio:2/3}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px 28px 0 0;transition:opacity .6s,transform .8s;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.art img.off{opacity:0;transform:translateX(40px) scale(.98)}
+.streak{position:absolute;z-index:1;left:-10%;right:-10%;height:46px;background:#fff;opacity:.55;transform:rotate(-14deg);filter:blur(2px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .copy{padding:28px 0 0;text-align:center}.hero p{margin:0 auto}.cta{justify-content:center}.art{height:auto;width:min(420px,88vw)}}
+</style>
+<header class="hero" id="top">
+  <div class="streak" style="top:62%"></div><div class="streak" style="top:72%;height:18px"></div>
+  <div class="wrap">
+    <div class="copy">
+      <img class="logo" id="herologo" src="img/logo_dawn.webp" alt="Wildbound">
+      <div class="ver" id="vername">DAWN</div>
+      <p id="vertag">Rise with the Sun Sovereign. Pick a partner, ride the coast line and find out why the morning light stays too long.</p>
+      <div class="cta"><a class="p" href="#starters">Meet the starters</a><a class="s" href="#guide">Open the field guide</a></div>
+    </div>
+    <div class="art">
+      <img id="art-dawn" src="img/dawn.webp" alt="Aurevara, the Dawn Sovereign, lunging forward under a broken golden sun">
+      <img id="art-deep" class="off" src="img/deep.webp" alt="Neravelle, the Deep Sovereign, reaching out from a curling wave">
+    </div>
+  </div>
+</header>
+
+<style>
+#story{padding:80px 0 40px}
+#story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+#story p{font-size:18px;max-width:36em}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facts div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
+.facts b{display:block;font-family:"Lilita One";font-size:48px;color:var(--a);line-height:1}
+.facts span{font-weight:700;color:var(--soft)}
+@media(max-width:860px){#story .wrap{grid-template-columns:1fr}}
+</style>
+<section id="story">
+  <div class="wrap">
+    <div>
+      <h2>Welcome to the Bramble Coast</h2>
+      <p>A rail line hugs the cliffs, storms roll in off the sea, and every platform has a Wildkin sheltering under its awning. You are one of three graduates leaving the starter institute on the same morning. Your rivals haven't chosen yet, so the first partner is yours to pick.</p>
+      <p>Somewhere past the last station, two Sovereigns keep the coast in balance. One releases the light, the other draws it back into the deep. Lately, neither is letting go.</p>
+    </div>
+    <div class="facts">
+      <div><b>49</b><span>Wildkin forms to meet</span></div>
+      <div><b>14</b><span>affinities, from Spark to Gloom</span></div>
+      <div><b>9</b><span>rivals, leaders and mentors</span></div>
+      <div><b>2</b><span>Sovereigns, Dawn and Deep</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#starters{padding:60px 0}
+.banner{margin:24px 0 32px;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.banner img{width:100%;aspect-ratio:3/1;object-fit:cover}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.starter{background:var(--card);border-radius:24px;border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.starter .top{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--c)}
+.starter .top img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .5s}
+.starter:hover .top img{transform:scale(1.05)}
+.starter .body{padding:18px 20px 22px;display:grid;gap:10px}
+.starter h3{font-size:34px;color:var(--c)}
+.chain{display:flex;gap:8px;align-items:center}
+.chain button{border:3px solid var(--line);border-radius:50%;padding:0;width:58px;height:58px;overflow:hidden;background:#fff}
+.chain button img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.chain i{color:var(--soft);font-style:normal;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:800;color:#fff;background:var(--t,#888)}
+.starter .move{font-weight:800;color:var(--soft);font-size:14px}
+@media(max-width:860px){.trio{grid-template-columns:1fr}}
+</style>
+<section id="starters">
+  <div class="wrap">
+    <h2>Choose your partner</h2>
+    <div class="banner"><img src="img/starters.webp" alt="Voltip, Kilnib and Skimray waving from a seaside railway platform at sunrise"></div>
+    <div class="trio" id="trio"></div>
+  </div>
+</section>
+
+<style>
+#guide{padding:60px 0;background:var(--card);border-block:2px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}
+.tools input{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--sky);color:var(--ink);width:min(260px,100%)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{border:2px solid var(--line);background:var(--sky);color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--t,var(--a));border-color:transparent;color:#fff}
+.count{color:var(--soft);font-weight:700;font-size:14px;margin-left:auto}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.mon{border:0;background:var(--sky);border-radius:18px;padding:0;text-align:left;overflow:hidden;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.mon:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
+.mon img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;background:var(--line)}
+.mon div{padding:8px 12px 12px}
+.mon small{color:var(--soft);font-weight:800}
+.mon b{display:block;font-family:"Lilita One";font-weight:400;font-size:20px;line-height:1.1;margin:2px 0 6px}
+.mon .chip{font-size:11px;padding:1px 8px}
+</style>
+<section id="guide">
+  <div class="wrap">
+    <h2>Field guide</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search by name or place" aria-label="Search Wildkin">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="dex" id="dex" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<style>
+dialog{border:0;border-radius:28px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,15,30,.6);backdrop-filter:blur(4px)}
+.dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.dl img{width:100%;height:100%;max-height:80vh;object-fit:cover;object-position:50% 15%}
+.dl .info{padding:28px;display:grid;gap:12px;align-content:start}
+.dl h3{font-size:42px}
+.dl dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.dl dt{font-weight:800;color:var(--soft)}
+.dl dd{margin:0}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:22px}
+.nav2{display:flex;gap:8px}
+.nav2 button{border:2px solid var(--line);background:var(--sky);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px;font-weight:800}
+@media(max-width:700px){.dl{grid-template-columns:1fr}.dl img{max-height:46vh}}
+</style>
+<dialog id="dlg" aria-label="Wildkin details"><button class="x" id="dx" aria-label="Close">×</button><div class="dl" id="dlc"></div></dialog>
+
+<style>
+#cast{padding:70px 0}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4px 10px;scrollbar-width:thin}
+.person{flex:0 0 min(280px,78vw);scroll-snap-align:start;background:var(--card);border-radius:24px;overflow:hidden;border:2px solid var(--line)}
+.person img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
+.person div{padding:14px 18px 20px}
+.person h3{font-size:26px}
+.person .role{font-weight:800;color:var(--a);font-size:14px}
+.person q{display:block;margin-top:8px;font-style:italic;color:var(--soft);font-size:15px}
+.railbtn{display:flex;gap:8px;justify-content:flex-end}
+.railbtn button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:800}
+.head{display:flex;align-items:end;gap:20px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<section id="cast">
+  <div class="wrap">
+    <div class="head"><h2>Rivals, leaders and mentors</h2><div class="railbtn"><button id="pv" aria-label="Previous">‹</button><button id="nx" aria-label="Next">›</button></div></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<style>
+#sovereigns{padding:80px 0;background:linear-gradient(160deg,#ffe8b0 0%,#fff6e4 45%,#d9f7fb 55%,#9fe6f2 100%);color:#10213a}
+#sovereigns .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+#sovereigns .duo{border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.pair article{background:rgba(255,255,255,.8);border-radius:22px;padding:20px;display:grid;gap:8px}
+.pair h3{font-size:30px}
+.pair .dawn h3{color:#c86a06}.pair .deep h3{color:#0b7f99}
+@media(max-width:860px){#sovereigns .wrap,.pair{grid-template-columns:1fr}}
+</style>
+<section id="sovereigns">
+  <div class="wrap">
+    <img class="duo" src="img/duo.webp" alt="Aurevara and Neravelle standing back to back, reaching toward the viewer">
+    <div>
+      <h2>Two Sovereigns. One bond.</h2>
+      <p style="font-size:18px">The coast breathes in two directions. One Sovereign pours stored light into the land, the other draws it down into the sea. Each version of Wildbound follows one of them more closely.</p>
+      <div class="pair" id="pair"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#fff;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+footer img{height:48px;width:auto}
+footer p{margin:0;opacity:.8;font-size:14px}
+</style>
+<footer>
+  <div class="wrap"><img id="footlogo" src="img/logo_dawn.webp" alt="Wildbound"><p>Wildbound · a Wildkin story for OOC · Dawn &amp; Deep</p></div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const TC={Spark:'#e3b100',Flame:'#e2582b',Tide:'#1f8fd6',Radiance:'#d99a1a',Beast:'#9a6b43',Terra:'#a77b3b',Root:'#3f9b4d',Gloom:'#5c4a8c',Venom:'#9b3f9b',Gale:'#4fb3c9',Alloy:'#6f7f90',Frost:'#5cb8e6',Mind:'#d0558f',Drake:'#3d5fc4'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=t=>t.map(x=>`<span class="chip" style="--t:${TC[x]||'#888'}">${esc(x)}</span>`).join('');
+const W=window.WB.wildkin, C=window.WB.cast, img=n=>`img/${n.toLowerCase()}.webp`;
+const $=id=>document.getElementById(id);
+
+const V={dawn:{name:'DAWN',tag:'Rise with the Sun Sovereign. Pick a partner, ride the coast line and find out why the morning light stays too long.'},
+         deep:{name:'DEEP',tag:'Descend with the Tide Sovereign. Pick a partner, follow the drowned roads and find out what the sea is holding back.'}};
+function setV(v){
+  document.documentElement.dataset.version=v;
+  $('vername').textContent=V[v].name;$('vertag').textContent=V[v].tag;
+  for(const id of ['herologo','navlogo','footlogo'])$(id).src=`img/logo_${v}.webp`;
+  $('art-dawn').classList.toggle('off',v!=='dawn');$('art-deep').classList.toggle('off',v!=='deep');
+  document.querySelectorAll('.vs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  try{localStorage.setItem('wb-v',v)}catch(e){}
+}
+document.querySelectorAll('.vs button').forEach(b=>b.addEventListener('click',()=>setV(b.dataset.v)));
+let saved='dawn';try{saved=localStorage.getItem('wb-v')||'dawn'}catch(e){}
+setV(saved==='deep'?'deep':'dawn');
+
+const ST=[['Voltip','#e3a800'],['Kilnib','#d4532b'],['Skimray','#1f8fd6']];
+$('trio').innerHTML=ST.map(([n,c])=>{
+  const i=W.findIndex(w=>w.name===n),f=W.slice(i,i+3),w=W[i];
+  return `<article class="starter" style="--c:${c}">
+    <div class="top"><img src="img/${n.toLowerCase()}_m.webp" alt="${esc(n)} using ${esc(w.move)}" loading="lazy"></div>
+    <div class="body"><small style="font-weight:800;color:var(--soft)">No. ${w.no} · ${esc(w.family)}</small>
+    <h3>${esc(n)}</h3><div class="chips">${chips(w.types)}</div>
+    <p style="margin:0">${esc(w.ability)} Found at ${esc(w.where)}, ${esc(w.when)}.</p>
+    <div class="move">Signature move: ${esc(w.move)}</div>
+    <div class="chain">${f.map((x,k)=>(k?'<i>›</i>':'')+`<button data-no="${x.no}" aria-label="Open ${esc(x.name)}"><img src="${img(x.name)}" alt=""></button>`).join('')}</div></div></article>`}).join('');
+
+const types=[...new Set(W.flatMap(w=>w.types))];
+let filt=null;
+$('filters').innerHTML=`<button data-t="" aria-pressed="true">All</button>`+types.map(t=>`<button data-t="${t}" style="--t:${TC[t]}" aria-pressed="false">${t}</button>`).join('');
+function draw(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=W.filter(w=>(!filt||w.types.includes(filt))&&(!q||(w.name+' '+w.where+' '+w.family).toLowerCase().includes(q)));
+  $('count').textContent=`${list.length} of ${W.length}`;
+  $('dex').innerHTML=list.map(w=>`<button class="mon" data-no="${w.no}"><img src="${img(w.name)}" alt="" loading="lazy"><div><small>No. ${w.no}</small><b>${esc(w.name)}</b><div class="chips">${chips(w.types)}</div></div></button>`).join('')||'<p>No Wildkin match that search.</p>';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.t||null;
+  $('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('q').addEventListener('input',draw);draw();
+
+const dlg=$('dlg');let cur=0;
+function openNo(no){cur=W.findIndex(w=>w.no===no);show();if(!dlg.open)dlg.showModal()}
+function show(){const w=W[cur];
+  $('dlc').innerHTML=`<img src="${img(w.name)}" alt="${esc(w.name)}"><div class="info"><small style="font-weight:800;color:var(--soft)">No. ${w.no} · ${esc(w.family)}</small>
+  <h3>${esc(w.name)}</h3><div class="chips">${chips(w.types)}</div>
+  <dl><dt>Stage</dt><dd>${esc(w.stage)}</dd><dt>Found</dt><dd>${esc(w.where)}, ${esc(w.when)}</dd><dt>Ability</dt><dd>${esc(w.ability)}</dd><dt>Signature</dt><dd>${esc(w.move)}</dd><dt>Temper</dt><dd>${esc(w.tells)}</dd></dl>
+  <div class="nav2"><button id="dp">‹ Previous</button><button id="dn">Next ›</button></div></div>`;
+  $('dp').onclick=()=>{cur=(cur+W.length-1)%W.length;show()};$('dn').onclick=()=>{cur=(cur+1)%W.length;show()};}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(b)openNo(b.dataset.no)});
+$('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('dn').click();if(e.key==='ArrowLeft')$('dp').click()});
+
+$('rail').innerHTML=C.map(c=>`<article class="person"><img src="img/${c.img}.webp" alt="${esc(c.name)}" loading="lazy"><div><div class="role">${esc(c.role)}</div><h3>${esc(c.name)}</h3><p style="margin:6px 0 0;font-size:15px">${esc(c.story)}</p><q>${esc(c.quote)}</q></div></article>`).join('');
+const step=d=>$('rail').scrollBy({left:d*300,behavior:'smooth'});
+$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+$('rail').tabIndex=0;$('rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const A=W.find(w=>w.name==='Aurevara'),N=W.find(w=>w.name==='Neravelle');
+$('pair').innerHTML=[[A,'dawn'],[N,'deep']].map(([w,k])=>`<article class="${k}"><small style="font-weight:800">No. ${w.no} · ${esc(w.when)}</small><h3>${esc(w.name)}</h3><div class="chips">${chips(w.types)}</div><p style="margin:0">${esc(w.ability)}</p><button data-no="${w.no}" style="justify-self:start;border:0;background:#10213a;color:#fff;border-radius:12px;min-height:44px;padding:0 18px;font-weight:800">Field guide entry</button></article>`).join('');
+}
+</script>
+</body>
+</html>
