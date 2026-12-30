@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wildbound</title>
-<meta name="claude:search" content="Promo website for Wildbound, a coastal monster-girl adventure story with two versions, Dawn and Deep. Visitors switch versions, meet the three starter partners, browse a field guide of 49 Wildkin with filters and detail cards, and read about the cast and the two Sovereigns. Bright anime key art in a game-launch site style.">
+<meta name="claude:search" content="Promo website for Wildbound, a coastal monster-girl adventure story with two versions, Dawn and Deep. Visitors switch versions, meet the three starter partners, browse a field guide of 49 Wildkin with filters and detail cards, and read about the cast, explore 23 locations from towns to themed gyms, and the two Sovereigns. Bright anime key art in a game-launch site style.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ nav .links a:hover{color:var(--a)}
 <nav aria-label="Main">
   <div class="wrap">
     <a href="#top" aria-label="Wildbound home"><img class="mark" id="navlogo" src="img/logo_dawn.webp" alt="Wildbound"></a>
-    <div class="links"><a href="#story">Story</a><a href="#starters">Starters</a><a href="#guide">Field guide</a><a href="#cast">Cast</a><a href="#sovereigns">Sovereigns</a></div>
+    <div class="links"><a href="#story">Story</a><a href="#starters">Starters</a><a href="#guide">Field guide</a><a href="#cast">Cast</a><a href="#world">World</a><a href="#sovereigns">Sovereigns</a></div>
     <div class="vs" role="group" aria-label="Version"><button data-v="dawn" aria-pressed="true">Dawn</button><button data-v="deep" aria-pressed="false">Deep</button></div>
   </div>
 </nav>
@@ -197,6 +197,84 @@ dialog::backdrop{background:rgba(10,15,30,.6);backdrop-filter:blur(4px)}
     <div class="rail" id="rail"></div>
   </div>
 </section>
+
+<style>
+#world{padding:70px 0;background:linear-gradient(180deg,var(--sky),color-mix(in srgb,var(--a2) 22%,var(--sky)))}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.place{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;padding:0;text-align:left;color:var(--ink);display:flex;flex-direction:column}
+.place .pic{overflow:hidden;aspect-ratio:19/4;background:var(--line)}
+.place img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.place:hover img{transform:scale(1.04)}
+.place .t{padding:12px 18px 16px;display:grid;gap:2px}
+.place h3{font-size:24px}
+.place .where,#wdlg .where{font-weight:800;color:var(--a);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.place p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.place.wide{grid-column:1/-1}
+#wdlg{border:0;padding:0;border-radius:22px;max-width:min(1200px,94vw);width:100%;background:var(--card);color:var(--ink)}
+#wdlg::backdrop{background:rgba(0,0,0,.7)}
+#wdlg img{width:100%}
+#wdlg .cap{padding:14px 20px 18px;display:flex;gap:16px;align-items:start;justify-content:space-between}
+#wdlg h3{font-size:28px}
+#wdlg .x{position:static;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--sky);font-size:22px;font-weight:800;color:var(--ink);flex:none}
+@media(max-width:860px){.places{grid-template-columns:1fr}}
+</style>
+<section id="world">
+  <div class="wrap">
+    <div class="head"><h2>Explore the Bramble Coast</h2></div>
+    <p style="max-width:44em;font-size:17px">From the station café at low tide to the sail stadium in Crownport. Eight towns, eight gyms, and one long rail line in between.</p>
+    <div class="tabs" id="wtabs" role="group" aria-label="Location type"></div>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+<dialog id="wdlg" aria-label="Location"><img id="wimg" alt=""><div class="cap"><div><div class="where" id="wwhere"></div><h3 id="wtitle"></h3><p id="wtext" style="margin:6px 0 0;color:var(--soft)"></p></div><button class="x" id="wx" aria-label="Close">×</button></div></dialog>
+<script>
+(()=>{
+const P=[
+["01","open","The Ninth Bell","Willowbrook Station Café","Toast, steam and honey light across the counter while the tide is out."],
+["02","open","Graduation Day","Willowbrook Institute","The practice court on the hill, just after the spring rain."],
+["03","line","Family waystation","Willowbrook","Home. A patched green roof, enamel cups catching the leak, and repairs still to do."],
+["04","line","Siltwake Road","Culvert","An old stone arch where the mail route dips down to the stream."],
+["05","line","Recovery stop","Coastal clinic","Warm curtains, wide beds and softly glowing charging cradles."],
+["06","line","Wild clearing","Inland riverside","Tall reeds and river stones, where wild Wildkin wander in."],
+["09","town","Willowbrook","Station square","Green paint, cream trim, and a rail line climbing to the institute."],
+["10","town","Bellwether","Ferry basin","Ochre bell tower, tide steps and two little ferries waiting."],
+["11","town","Salt Orchard","Levee orchards","Fruit trees on salt levees under amber light and drifting pollen."],
+["12","town","Cinderfall","Kiln district","Terracotta roofs stacked into basalt, with furnaces glowing below the ore line."],
+["13","town","Reefglass Reach","Ferry landing","Shell-patterned windbreaks over clear turquoise water."],
+["14","town","Kestrel Rise","Cable station","Windsocks snapping above the clouds where the ore rails end."],
+["15","town","Moonreef","Mail boat quay","Stilt houses and glowing sand around a quiet evening lagoon."],
+["17","gym","Fang Gym","Willowbrook","A rustic dirt arena with forked lanes and a runner on the pulley."],
+["18","gym","Current Gym","Bellwether","A battle pool in the boathouse. Three cork floats, one red buoy."],
+["19","gym","Blossom Gym","Salt Orchard","A greenhouse dome with three lines of trees across the field."],
+["20","gym","Ember Gym","Cinderfall","A forge hall with braziers, bellows and two blue cooling sinks."],
+["21","gym","Surge Gym","Reefglass Reach","Three dark glass lamps floating on a test pool, waiting for a circuit."],
+["22","gym","Skyward Gym","Kestrel Rise","A platform above the clouds with a short gap to cross."],
+["23","gym","Eclipse Gym","Moonreef","Violet light, an eclipse window and three trays of silver sand."],
+["24","gym","Sovereign Gym","Crownport","A marble colosseum with one lane of stone, sailcloth and sand."],
+["16","champ","Crownport","Capital promenade","Festival day. Garlands, lanterns and fireworks over the sail stadium."],
+["08","champ","Crown Regatta","Competition deck","Sails, bunting and eight bells over the championship deck."]];
+const T=[["all","All"],["open","Openings"],["line","Along the line"],["town","Towns"],["gym","Gyms"],["champ","Championship"]];
+const tabs=document.getElementById('wtabs'),grid=document.getElementById('places'),dlg=document.getElementById('wdlg');
+let cur='all';
+function draw(){
+  grid.innerHTML='';
+  P.filter(p=>cur==='all'||p[1]===cur).forEach((p,i,a)=>{
+    const b=document.createElement('button');b.className='place'+(a.length%2&&i===a.length-1?' wide':'');
+    b.innerHTML=`<div class="pic"><img loading="lazy" src="img/bg/BG${p[0]}_s.webp" alt="${p[2]}, ${p[3]}"></div><div class="t"><span class="where">${p[3]}</span><h3>${p[2]}</h3><p>${p[4]}</p></div>`;
+    b.onclick=()=>{document.getElementById('wimg').src=`img/bg/BG${p[0]}.webp`;document.getElementById('wimg').alt=`${p[2]}, ${p[3]}`;
+      document.getElementById('wwhere').textContent=p[3];document.getElementById('wtitle').textContent=p[2];document.getElementById('wtext').textContent=p[4];dlg.showModal();};
+    grid.appendChild(b);});
+}
+T.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',k===cur);
+  b.onclick=()=>{cur=k;[...tabs.children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw();};tabs.appendChild(b);});
+document.getElementById('wx').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+draw();
+})();
+</script>
 
 <style>
 #sovereigns{padding:80px 0;background:linear-gradient(160deg,#ffe8b0 0%,#fff6e4 45%,#d9f7fb 55%,#9fe6f2 100%);color:#10213a}
